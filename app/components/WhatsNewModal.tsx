@@ -43,8 +43,15 @@ export function WhatsNewModal({ isOpen: externalIsOpen, onClose: externalOnClose
     const currentVersion = getCurrentVersion()
     const lastSeenVersion = localStorage.getItem(LAST_SEEN_VERSION_KEY)
     
+    // If no last seen version, set it to current version and don't show modal
+    if (!lastSeenVersion) {
+      localStorage.setItem(LAST_SEEN_VERSION_KEY, currentVersion)
+      return
+    }
+    
+    // Only show if there are actually new releases since last seen
     if (shouldShowChangelog(lastSeenVersion)) {
-      const newReleases = getReleasesSince(lastSeenVersion || '0.0.0')
+      const newReleases = getReleasesSince(lastSeenVersion)
       if (newReleases.length > 0) {
         setReleases(newReleases)
         setIsOpen(true)
