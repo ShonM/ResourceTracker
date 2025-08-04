@@ -58,4 +58,15 @@ Object.defineProperty(window, 'matchMedia', {
     removeEventListener: vi.fn(),
     dispatchEvent: vi.fn(),
   })),
-}) 
+})
+
+// Mock console methods to reduce noise in tests
+global.console = {
+  ...console,
+  warn: vi.fn(),
+  error: vi.fn(),
+  log: vi.fn(),
+}
+
+// Increase memory limit for tests
+process.env.NODE_OPTIONS = '--max-old-space-size=4096' 
